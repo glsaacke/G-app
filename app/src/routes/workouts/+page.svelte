@@ -2,6 +2,7 @@
     import { onMount } from 'svelte';
 
     import type { Exercise } from '#lib/types/exercise.js';
+    import ExerciseDisplay from '#lib/components/ExerciseDisplay.svelte';
 
     let allExercises = $state<Exercise[]>([]);
     
@@ -31,16 +32,15 @@
 
 <div class="card">
     <h2>Exercises</h2>
+    <div class="exercise-list">
     {#if allExercises.length > 0}
             {#each allExercises as exercise}
-            //TODO: Replace button with new component
-                <button class="exercise-button">{exercise.name}</button>
+                <ExerciseDisplay {exercise} />
             {/each}
     {:else}
         <p>Loading...</p>
     {/if}
-
-
+    </div>
 </div>
 
 <style>
@@ -53,6 +53,13 @@
     .exercise-button:hover {
         cursor: pointer;
         background-color: #e0e0e0;
+    }
+
+    .exercise-list {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
     }
 
 </style>
