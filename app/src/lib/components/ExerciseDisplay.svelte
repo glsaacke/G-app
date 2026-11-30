@@ -3,19 +3,45 @@
 
     let { exercise }: { exercise: Exercise } = $props();
     let expanded = $state(false);
+    let editingNotes = $state(false);
+    let notes = $state(exercise.notes);
+    let notesInput = $state('');
+
+    function startEditingNotes() {
+        notesInput = notes ?? '';
+        editingNotes = true;
+    }
+
+    async function saveNotes() {
+        const response = await fetch(`/api/exercises/${exercise.id}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ notes: notesInput })
+        });
+
+        if (response.ok) {
+            notes = (await response.json()).notes;
+            editingNotes = false;
+        }
+    }
 </script>
 
 {#if !expanded}
 <div class="exercise-container">
-    <button class="exercise-button" on:click={() => expanded = true}>{exercise.name}</button>
+    <button class="exercise-button" onclick={() => expanded = true}>{exercise.name}</button>
 </div>
 {/if}
 {#if expanded}
 <div class="exercise-container-expanded">
-    <button class="exercise-button" on:click={() => expanded = false}>{exercise.name} (Expanded)</button>
-    <p>{exercise.category}</p>
-    <p>{exercise.primary}</p>
-    <p>{exercise.notes}</p>
+    <button class="exercise-button" onclick={() => expanded = false}>{exercise.name} (Expanded)</button>
+    <p>Category: {exercise.category}</p>
+    <p>Primary: {exercise.primary}</p>
+    {#if editingNotes}
+        <input type="text" bind:value={notesInput} />
+        <button onclick={saveNotes}>Save</button>
+    {:else}
+        <button onclick={startEditingNotes}>Notes: {notes}</button>
+    {/if}
 </div>
 {/if}
 
