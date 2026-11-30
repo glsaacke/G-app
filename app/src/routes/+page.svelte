@@ -2,6 +2,7 @@
     <h1>Welcome to G-App</h1>
     <div class="link-container">
         <a href="/workouts">Workouts</a>
+        <a href="/nutrition">Nutrition</a>
     </div>
 </div>
 

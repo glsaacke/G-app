@@ -6,6 +6,16 @@
 
     let allExercises = $state<Exercise[]>([]);
     
+    let sortedExercises = $derived(
+        [...allExercises].sort(
+            (a, b) => a.primary.localeCompare(b.primary) || a.name.localeCompare(b.name)
+        )
+    );
+
+    let primaries = $derived(
+        [...new Set(allExercises.map((e) => e.primary))].sort((a, b) => a.localeCompare(b))
+    );
+
     onMount(async () => {
         allExercises = await getAllExercises();
     });
@@ -33,10 +43,15 @@
 <div class="card">
     <h2>Exercises</h2>
     <div class="exercise-list">
-    {#if allExercises.length > 0}
-            {#each allExercises as exercise}
-                <ExerciseDisplay {exercise} />
+    {#if allExercises.length > 0 && primaries.length > 0}
+        {#each primaries as primary}
+            <p>{primary}</p>
+            {#each sortedExercises as exercise (exercise.id)}
+                {#if exercise.primary === primary}
+                    <ExerciseDisplay {exercise} />
+                {/if}
             {/each}
+        {/each}
     {:else}
         <p>Loading...</p>
     {/if}

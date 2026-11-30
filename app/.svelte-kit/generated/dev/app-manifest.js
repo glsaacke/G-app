@@ -12,6 +12,8 @@ export const assets = [
 export const routes = [
 	{"id":"/","page":true,"endpoint":false},
 	{"id":"/api/exercises","page":false,"endpoint":true},
+	{"id":"/api/exercises/[id]","page":false,"endpoint":true},
 	{"id":"/api/workouts/week","page":false,"endpoint":true},
+	{"id":"/nutrition","page":true,"endpoint":false},
 	{"id":"/workouts","page":true,"endpoint":false}
 ];
