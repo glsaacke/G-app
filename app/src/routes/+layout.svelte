@@ -14,6 +14,7 @@
 	<meta name="apple-mobile-web-app-capable" content="yes" />
 </svelte:head>
 
+<div class="app-background"></div>
 <div class="layout-container">
 	<Navbar />
 	<div class="content-container">
@@ -22,14 +23,23 @@
 </div>
 
 <style>
+    .app-background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color:rgb(237, 233, 226);
+        z-index: -1;
+    }
     .layout-container {
         display: flex;
 		flex-direction: column;
         align-items: center;
         min-height: 100vh;
-		padding-top: 40px;
+		padding: 40px 0;
 		gap: 20px;
-		background-color:rgb(237, 233, 226)
+		background-color:transparent
     }
 
     .content-container {
@@ -37,7 +47,7 @@
 		display: flex;
         flex-direction: column;
         align-items: center;
-		border: 2px dashed magenta;
+		/* border: 2px dashed magenta; */
 		gap: 20px;
     }
 
