@@ -10,7 +10,8 @@
 	<link rel="icon" href={gIcon} />
 	<link rel="manifest" href="/manifest.webmanifest" />
 	<link rel="apple-touch-icon" href="/icons/gIcon-192.png" />
-	<meta name="theme-color" content="#373735" />
+	<meta name="theme-color" content="#373735" /> <!-- keep in sync with --theme-color in app.css -->
+
 	<meta name="apple-mobile-web-app-capable" content="yes" />
 </svelte:head>
 
@@ -29,7 +30,7 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background-color:rgb(237, 233, 226);
+        background-color: var(--background-main);
         z-index: -1;
     }
     .layout-container {

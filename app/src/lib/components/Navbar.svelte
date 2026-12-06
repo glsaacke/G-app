@@ -4,10 +4,13 @@
 
 <style> 
     .navbar-container {
-        background-color: #f0f0f0;
+        background-color: var(--surface);
 
-        border-right: 3px solid #000000;
-        border-bottom: 3px solid #000000;
+        box-shadow: 6px 6px 0px 0px #2E2E2C;
+        border-top: 4px solid white;
+        border-left: 4px solid white;
+        border-bottom: 4px solid #e0dfdd;
+        border-right: 4px solid #e0dfdd;
         border-radius: 16px;
         height: 60px;
         width: 84vw;
@@ -22,7 +25,7 @@
         margin: 0;
         margin-left: 20px;
         text-decoration: none;
-        color: black;
+        color: var(--text-primary);
     }
 
     @media (min-width: 900px) {

@@ -31,28 +31,28 @@
     <button class="exercise-button" onclick={() => expanded = true}>{exercise.name} v</button>
     <div class="exercise-chips-container">
         {#if exercise.isolated}
-            <span class="iso" style="background-color: #8EFF82;">Iso</span>
+            <span class="iso" style="background-color: var(--chip-iso);">Iso</span>
         {/if}
         {#if exercise.speed}
-            <span class="speed" style="background-color: #82F9FF;">Speed</span>
+            <span class="speed" style="background-color: var(--chip-speed);">Speed</span>
         {/if}
         {#if exercise.finisher}
-            <span class="finisher" style="background-color: #829BFF;">Finisher</span>
+            <span class="finisher" style="background-color: var(--chip-finisher);">Finisher</span>
         {/if}
     </div>
 </div>
 {/if}
 {#if expanded}
 <div class="exercise-container-expanded">
-    <button class="exercise-button" onclick={() => expanded = false}>{exercise.name} ^</button>
+    <button class="exercise-button" style="background-color: var(--AccentTealLight); border: 1px dashed red;" onclick={() => expanded = false}>{exercise.name} ^</button>
     <div class="exercise-details-container">
         <p>Category: {exercise.category}</p>
-        <p>Primary: {exercise.primary}</p>
+        <p>Primary: {exercise.primary} - {exercise.primary_points}</p>
         {#if exercise.secondary}
-            <p>Secondary: {exercise.secondary}</p>
+            <p>Secondary: {exercise.secondary} - {exercise.secondary_points}</p>
         {/if}
         {#if exercise.tertiary}
-            <p>Tertiary: {exercise.tertiary}</p>
+            <p>Tertiary: {exercise.tertiary} - {exercise.tertiary_points}</p>
         {/if}
     </div>
     {#if editingNotes}
@@ -67,21 +67,22 @@
 
 <style>
     .exercise-container {
-        background-color: #f9f9f9;
+        background-color: var(--background-exercise);
         width: 100%;
         padding: 10px;
-        border: 1px solid #ccc;
+        border: 1px solid var(--border-light);
         border-radius: 8px;
         display: flex;
         justify-content: space-between;
     }
 
     .exercise-container-expanded {
-        background-color: #f9f9f9;
+        background-color: var(--background-exercise);
         width: 100%;
         padding: 10px;
-        border: 1px solid #ccc;
+        border: 1px solid var(--border-light);
         border-radius: 8px;
+        border-left: 4px solid var(--AccentTeal);
     }
 
     .exercise-details-container {
@@ -101,7 +102,7 @@
     .exercise-chips-container span {
         padding: 4px 8px;
         border-radius: 8px;
-        color: white;
+        color: var(--text-inverse);
     }
 
 </style>

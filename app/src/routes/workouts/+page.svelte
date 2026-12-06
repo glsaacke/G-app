@@ -67,7 +67,7 @@
 
     .exercise-button:hover {
         cursor: pointer;
-        background-color: #e0e0e0;
+        background-color: var(--background-hover);
     }
 
     .exercise-list {

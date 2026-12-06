@@ -18,16 +18,16 @@
 
     a {
         font-family: Arial, Helvetica, sans-serif;
-        color: black;
-        border: 1px solid black;
+        color: var(--text-primary);
+        border: 1px solid var(--border-dark);
         border-radius: 8px;
         padding: 5px 10px;
         text-decoration: none;
     }
 
     a:hover {
-        background-color: black;
-        color: white;
+        background-color: var(--border-dark);
+        color: var(--text-inverse);
     }
 
 </style>
