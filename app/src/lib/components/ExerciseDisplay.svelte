@@ -1,5 +1,6 @@
 <script lang="ts">
     import type { Exercise } from '#lib/types/exercise.js';
+    import chevron from '#lib/assets/chevron-down.svg';
 
     let { exercise }: { exercise: Exercise } = $props();
     let expanded = $state(false);
@@ -28,24 +29,28 @@
 
 {#if !expanded}
 <div class="exercise-container">
-    <button class="exercise-button" onclick={() => expanded = true}>{exercise.name} v</button>
-    <div class="exercise-chips-container">
-        {#if exercise.isolated}
-            <span class="iso" style="background-color: var(--chip-iso);">Iso</span>
-        {/if}
-        {#if exercise.speed}
-            <span class="speed" style="background-color: var(--chip-speed);">Speed</span>
-        {/if}
-        {#if exercise.finisher}
-            <span class="finisher" style="background-color: var(--chip-finisher);">Finisher</span>
-        {/if}
-    </div>
+    <button class="exercise-button" onclick={() => expanded = true}>
+        <span class="exercise-title">{exercise.name} <img class="chevron" src={chevron} alt="" /></span>
+        <span class="exercise-chips-container">
+            {#if exercise.isolated}
+                <span class="iso" style="background-color: var(--chip-iso);">Iso</span>
+            {/if}
+            {#if exercise.speed}
+                <span class="speed" style="background-color: var(--chip-speed);">Speed</span>
+            {/if}
+            {#if exercise.finisher}
+                <span class="finisher" style="background-color: var(--chip-finisher);">Finisher</span>
+            {/if}
+        </span>
+    </button>
 </div>
 {/if}
 {#if expanded}
 <div class="exercise-container-expanded">
     <div class ="exercise-container-top-bar">
-        <button class="exercise-button" style="background-color: var(--AccentTealLight);" onclick={() => expanded = false}>{exercise.name} ^</button>
+        <button class="exercise-button" style="background-color: var(--AccentTealLight);" onclick={() => expanded = false}>
+            <span class="exercise-title">{exercise.name} <img class="chevron up" src={chevron} alt="" /></span>
+        </button>
     </div>
     <div class="exercise-body">
         <div class="exercise-details-container">
@@ -60,7 +65,7 @@
         </div>
         <div class="exercise-notes-container">
             <h3>Notes</h3>
-            <input type="text" bind:value={exercise.notes} />
+            <textarea rows="2" bind:value={exercise.notes}></textarea>
             <button onclick={saveNotes}>Save</button>
         </div>
     </div>
@@ -81,8 +86,6 @@
     }
     .exercise-container {
         display: flex;
-        justify-content: space-between;
-        padding: 10px 0;
     }
 
     .exercise-container-expanded {
@@ -91,7 +94,6 @@
 
     .exercise-container-top-bar {
         background-color: var(--AccentTealLight);
-        padding: 10px 0;
         border-radius: 4px;
     }
 
@@ -118,17 +120,20 @@
         padding-left: 20px;
     }
 
-    .exercise-notes-container input {
+    .exercise-notes-container textarea {
         background-color: var(--TanDark);
         border: 1px solid var(--AccentBrown);
         border-radius: 4px;
         width: 60%;
         padding: 10px 5px;
+        font-family: Arial, Helvetica, sans-serif;
+        resize: vertical;
+        field-sizing: content;
         box-shadow: 0.5px 0.5px 2px 2px #b0b0b0 inset;
     }
 
     .exercise-notes-container button {
-        width: 10%;
+        width: 40px;
         background-color: var(--background-exercise);
         border: 1px solid #2E2E2C;
         border-radius: 4px;
@@ -143,13 +148,49 @@
         background-color: transparent;
         cursor: pointer;
         font-weight: bold;
-        padding-left: 10px;
+        width: 100%;
+        padding: 10px 10px;
+        border-radius: inherit;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .exercise-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .chevron {
+        width: 16px;
+        height: 16px;
+    }
+
+    .chevron.up {
+        transform: rotate(180deg);
     }
 
     .exercise-chips-container span {
         padding: 4px 8px;
         border-radius: 8px;
         color: var(--text-inverse);
+        font-weight: normal;
+        font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 10px;
     }
 
+
+
+    @media (max-width: 589px) {
+        .exercise-details-container p {
+            font-size: 12px;
+        }
+
+        .exercise-notes-container textarea {
+            font-size: 10px;
+        }
+    }
 </style>
