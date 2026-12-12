@@ -44,52 +44,98 @@
 {/if}
 {#if expanded}
 <div class="exercise-container-expanded">
-    <button class="exercise-button" style="background-color: var(--AccentTealLight); border: 1px dashed red;" onclick={() => expanded = false}>{exercise.name} ^</button>
-    <div class="exercise-details-container">
-        <p>Category: {exercise.category}</p>
-        <p>Primary: {exercise.primary} - {exercise.primary_points}</p>
-        {#if exercise.secondary}
-            <p>Secondary: {exercise.secondary} - {exercise.secondary_points}</p>
-        {/if}
-        {#if exercise.tertiary}
-            <p>Tertiary: {exercise.tertiary} - {exercise.tertiary_points}</p>
-        {/if}
+    <div class ="exercise-container-top-bar">
+        <button class="exercise-button" style="background-color: var(--AccentTealLight);" onclick={() => expanded = false}>{exercise.name} ^</button>
     </div>
-    {#if editingNotes}
-        <input type="text" bind:value={notesInput} />
-        <button onclick={saveNotes}>Save</button>
-    {:else}
-        <button onclick={startEditingNotes}>Notes: {notes}</button>
-    {/if}
+    <div class="exercise-body">
+        <div class="exercise-details-container">
+            <p>Category: {exercise.category}</p>
+            <p>Primary: {exercise.primary} - {exercise.primary_points}</p>
+            {#if exercise.secondary}
+                <p>Secondary: {exercise.secondary} - {exercise.secondary_points}</p>
+            {/if}
+            {#if exercise.tertiary}
+                <p>Tertiary: {exercise.tertiary} - {exercise.tertiary_points}</p>
+            {/if}
+        </div>
+        <div class="exercise-notes-container">
+            <h3>Notes</h3>
+            <input type="text" bind:value={exercise.notes} />
+            <button onclick={saveNotes}>Save</button>
+        </div>
+    </div>
 </div>
 {/if}
 
 
 <style>
-    .exercise-container {
+    .exercise-container, .exercise-container-expanded {
         background-color: var(--background-exercise);
         width: 100%;
-        padding: 10px;
         border: 1px solid var(--border-light);
         border-radius: 8px;
+        border-top: 4px solid var(--card-border-light);
+        border-left: 6px solid var(--card-border-light);
+        border-bottom: 4px solid var(--card-border-dark);
+        border-right: 4px solid var(--card-border-dark);
+    }
+    .exercise-container {
         display: flex;
         justify-content: space-between;
+        padding: 10px 0;
     }
 
     .exercise-container-expanded {
-        background-color: var(--background-exercise);
+        border-left: 6px solid var(--AccentTeal);
+    }
+
+    .exercise-container-top-bar {
+        background-color: var(--AccentTealLight);
+        padding: 10px 0;
+        border-radius: 4px;
+    }
+
+    .exercise-body {
+        display: flex;
         width: 100%;
-        padding: 10px;
-        border: 1px solid var(--border-light);
-        border-radius: 8px;
-        border-left: 4px solid var(--AccentTeal);
+        padding: 20px 0;
     }
 
     .exercise-details-container {
         display: flex;
         flex-direction: column;
         gap: 5px;
-        margin: 20px 0px;
+        padding-left: 20px;
+        width: 45%
+    }
+
+    .exercise-notes-container {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        width: 55%;
+        border-left: 1px solid var(--Primary);
+        padding-left: 20px;
+    }
+
+    .exercise-notes-container input {
+        background-color: var(--TanDark);
+        border: 1px solid var(--AccentBrown);
+        border-radius: 4px;
+        width: 60%;
+        padding: 10px 5px;
+        box-shadow: 0.5px 0.5px 2px 2px #b0b0b0 inset;
+    }
+
+    .exercise-notes-container button {
+        width: 10%;
+        background-color: var(--background-exercise);
+        border: 1px solid #2E2E2C;
+        border-radius: 4px;
+    }
+
+    .exercise-notes-container button:hover {
+        background-color: var(--AccentTealLight)
     }
 
     .exercise-button {
@@ -97,6 +143,7 @@
         background-color: transparent;
         cursor: pointer;
         font-weight: bold;
+        padding-left: 10px;
     }
 
     .exercise-chips-container span {

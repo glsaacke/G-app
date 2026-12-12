@@ -3,6 +3,10 @@
 
     import type { Exercise } from '#lib/types/exercise.js';
     import ExerciseDisplay from '#lib/components/ExerciseDisplay.svelte';
+    import { mockExercises } from '#lib/data/mockExercises.js';
+
+    // TEMPORARY: flip to false (or remove) once you have a DB connection again.
+    const USE_MOCK_DATA = true;
 
     let allExercises = $state<Exercise[]>([]);
     
@@ -20,12 +24,11 @@
         allExercises = await getAllExercises();
     });
 
-    function handleGenerateWeek() {
-        console.log('Generate New Week button clicked');
-    }
-
-
     async function getAllExercises(): Promise<Exercise[]> {
+        if (USE_MOCK_DATA) {
+            return mockExercises;
+        }
+
         const results = await fetch('/api/exercises', { method: 'GET' });
         let exercises: Exercise[] = await results.json();
         return exercises;
@@ -36,8 +39,6 @@
 
 <div class="content-container card">
     <h1>Workouts</h1>
-    <button onclick={handleGenerateWeek}>Generate New Week</button>
-    <button>Exercises</button>
 </div>
 
 <div class="card">

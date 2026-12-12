@@ -26,7 +26,7 @@
     }
 
     a:hover {
-        background-color: var(--border-dark);
+        background-color: var(--Primary);
         color: var(--text-inverse);
     }
 

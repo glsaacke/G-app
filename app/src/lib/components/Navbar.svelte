@@ -4,7 +4,7 @@
 
 <style> 
     .navbar-container {
-        background-color: var(--surface);
+        background-color: var(--background-card);
 
         box-shadow: 6px 6px 0px 0px #2E2E2C;
         border-top: 4px solid white;

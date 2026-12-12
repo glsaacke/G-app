@@ -2,12 +2,14 @@
     /* Palette */
     --surface: #FFFFFF;
     --Primary: #2E2E2C;
+    --TanDark: #ede8df;
     --AccentTeal: #4A7C7A;
-    --AccentTealLight: #b1e4e3;
+    --AccentTealLight: #cfe2e2;
+    --AccentBrown: #3d3631;
 
     /* Backgrounds */
     --background-main: #F5F2ED;
-    --background-card: #f0f0f0;
+    --background-card: #fcf8f3;
     --background-hover: #e0e0e0;
     --background-exercise: #f9f9f9;
 
@@ -18,7 +20,7 @@
     --card-border-dark: #e0dfdd;
 
     /* Text */
-    --text-primary: #000000;
+    --text-primary: #2e2e2c;
     --text-inverse: #ffffff;
 
     /* Chips */
@@ -37,7 +39,7 @@
 }
 
 .card {
-    background-color:  #F8F7F4;
+    background-color:  var(--background-card);
     width: 100%;
     /* border-right: 4px solid var(--border-dark);
     border-bottom: 4px solid var(--border-dark);
@@ -61,7 +63,31 @@ h1, h2, p {
     color: var(--Primary)
 }
 
+h3 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--AccentBrown);
+    font-size: 16px;
+}
+
 button {
     font-family: segoe ui, Arial, Helvetica, sans-serif;
     color: var(--Primary);
+}
+
+/* Utility */
+
+.rb {
+    border: 1px dashed red;
+}
+
+.cb {
+    border: 1px dashed cyan;
+}
+
+.gb {
+    border: 1px dashed green;
+}
+
+.yb {
+    border: 1px dashed yellow;
 }
