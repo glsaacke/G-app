@@ -9,3 +9,9 @@
 - View of each daily workout
     - Each day will be a box with a list of workouts
     - Workouts are expandable, and will open with current weight/reps/notes/etc.
+
+### feature set (post-mvp)
+- Add a way to pre-program a week of workouts or set one for another athlete
+- Running total of points per muscle group based on selected lifts for the week
+- Tracker/progress bar for weekly mileage towards a mileage goal
+- Coach view where I can see athletes posted/chosen workouts - dash

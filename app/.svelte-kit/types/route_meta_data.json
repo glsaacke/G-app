@@ -1,10 +1,16 @@
 {
 	"/": [],
+	"/api/dailyNutrition": [
+		"src/routes/api/dailyNutrition/+server.ts"
+	],
 	"/api/exercises": [
 		"src/routes/api/exercises/+server.ts"
 	],
 	"/api/exercises/[id]": [
 		"src/routes/api/exercises/[id]/+server.ts"
+	],
+	"/api/nutritionPresets": [
+		"src/routes/api/nutritionPresets/+server.ts"
 	],
 	"/api/workouts/week": [
 		"src/routes/api/workouts/week/+server.ts"

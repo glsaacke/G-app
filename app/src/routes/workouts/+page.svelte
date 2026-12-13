@@ -6,7 +6,7 @@
     import { mockExercises } from '#lib/data/mockExercises.js';
 
     // TEMPORARY: flip to false (or remove) once you have a DB connection again.
-    const USE_MOCK_DATA = true;
+    const USE_MOCK_DATA = false;
 
     let allExercises = $state<Exercise[]>([]);
     

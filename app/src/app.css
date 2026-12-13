@@ -74,6 +74,15 @@ button {
     color: var(--Primary);
 }
 
+/* Global */
+
+.modal-underlay {
+    z-index: 1;
+    background-color: #2e2e2c6e;
+    height: 100vh;
+    width: 100vw;
+}
+
 /* Utility */
 
 .rb {
