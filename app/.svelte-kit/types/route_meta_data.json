@@ -12,6 +12,9 @@
 	"/api/nutritionPresets": [
 		"src/routes/api/nutritionPresets/+server.ts"
 	],
+	"/api/nutritionPresets/[id]": [
+		"src/routes/api/nutritionPresets/[id]/+server.ts"
+	],
 	"/api/workouts/week": [
 		"src/routes/api/workouts/week/+server.ts"
 	],
